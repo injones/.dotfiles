@@ -1,2 +1,6 @@
 ### Vagrant ###
 .vagrant/
+bin/.local/scripts/dotnet-install.sh
+Code/.config/Code
+!Code/.config/Code/User/keybindings.json
+!Code/.config/Code/User/settings.json
