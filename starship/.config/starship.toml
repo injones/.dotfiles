@@ -13,7 +13,8 @@ $helm\
 $vagrant\
 $nodejs\
 $dotnet\
-$container
+$container \
+$python
 $character"""
 
 # Inserts a blank line between shell prompts
