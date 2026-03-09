@@ -46,7 +46,9 @@ godot() {
         echo $p1
         if [ -d "$HOME/.software" ]; then
             folder=$(ls $HOME/.software/ | grep "Godot" | fzf)
-            exe=$HOME/.software/$folder/$(ls $HOME/.software/$folder | fzf)
+            # exe=$HOME/.software/$folder/$(ls $HOME/.software/$folder | fzf)
+            exe=$HOME/.software/$folder/$(find $HOME/.software/$folder -name '*.x86_64' | xargs basename | fzf)
+            echo $exe
             if file $exe | grep "ELF"; then
                 $exe -e $p1/project.godot
                 exit 0
@@ -58,7 +60,8 @@ godot() {
     fi
     if [ -d "$HOME/.software" ]; then
         folder=$(ls $HOME/.software/ | grep "Godot" | fzf)
-        exe=$HOME/.software/$folder/$(ls $HOME/.software/$folder | fzf)
+        exe=$HOME/.software/$folder/$(find $HOME/.software/$folder -name '*.x86_64' | xargs basename | fzf)
+        # exe=$HOME/.software/$folder/$(find $HOME/.software/$folder -name '*.x86_64' | fzf)
         if file $exe | grep "ELF"; then
             $exe
         fi

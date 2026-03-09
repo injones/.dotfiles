@@ -139,6 +139,7 @@ command -v starship >/dev/null && eval "$(starship init bash)"
 
 export BROWSER=firefox-esr
 export DOTNET_ROOT=$HOME/.dotnet
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export ZK_NOTEBOOK_DIR=$HOME/Ux000
 export EDITOR=nvim
 export COMMON_DIRS="$HOME,$HOME/.config,$HOME/.config/nvim,$HOME/.dotfiles,$HOME/Books,$HOME/Downloads"
@@ -157,3 +158,8 @@ PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools:$GO_ROOT/bin
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# if VSCode is manually installed, add it to the path
+if [ -d "$HOME/.software/vscode"] ; then
+    PATH="$PATH:$HOME/.software/vscode/bin"
+fi
